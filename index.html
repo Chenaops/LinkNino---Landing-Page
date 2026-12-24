@@ -1,0 +1,1164 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinkNino — One Link for Your Bio & Product Showcase</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#1e1b4b',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Custom subtle animations and scrollbar hiding for carousel */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: float 4.5s ease-in-out infinite;
+    }
+  </style>
+   <!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1538768631452783');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1538768631452783&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-brand-600 selection:text-white overflow-x-hidden">
+
+  <!-- Announcement Bar (High-converting social ad hook) -->
+  <div class="bg-slate-900 text-white text-xs sm:text-sm py-2.5 px-4 text-center font-medium">
+    <span class="inline-flex items-center gap-2 flex-wrap justify-center">
+      <span class="bg-emerald-500 text-slate-950 font-bold px-2 py-0.5 rounded-full text-[11px] uppercase tracking-wide">Free Tier Live</span>
+      <span>Launch your LinkNino bio &amp; product showcase in 60 seconds.</span>
+      <button onclick="openSignupModal()" class="underline underline-offset-2 text-indigo-300 hover:text-white font-semibold transition">
+        Claim your link &rarr;
+      </button>
+    </span>
+  </div>
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-40 w-full bg-white/85 backdrop-blur-lg border-b border-slate-200/80 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- LinkNino Brand Logo (Inline SVG) -->
+        <a href="#" class="flex items-center gap-2.5 group" aria-label="LinkNino Home">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-brand-600 via-indigo-600 to-fuchsia-600 flex items-center justify-center shadow-md shadow-indigo-500/25 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+            </svg>
+          </div>
+          <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">
+            Link<span class="text-brand-600">Nino</span>
+          </span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+          <a href="#features" class="hover:text-brand-600 transition">Features</a>
+          <a href="#how-it-works" class="hover:text-brand-600 transition">How It Works</a>
+          <a href="#reviews" class="hover:text-brand-600 transition">Reviews</a>
+          <a href="#pricing" class="hover:text-brand-600 transition">Pricing</a>
+          <a href="#faq" class="hover:text-brand-600 transition">FAQ</a>
+        </nav>
+
+        <!-- Desktop Action Buttons -->
+        <div class="hidden md:flex items-center gap-3">
+          <button onclick="openSignupModal('login')" class="px-4 py-2.5 text-sm font-semibold text-slate-700 hover:text-brand-600 transition rounded-xl">
+            Log in
+          </button>
+          <button onclick="openSignupModal()" class="px-5 py-2.5 text-sm font-bold text-white bg-brand-600 hover:bg-brand-700 rounded-xl shadow-lg shadow-brand-600/25 hover:shadow-brand-600/40 transition active:scale-95">
+            Create Free Page &rarr;
+          </button>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" aria-label="Toggle menu" class="md:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 transition">
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 pt-3 pb-6 space-y-2 shadow-xl">
+      <a href="#features" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50">Features</a>
+      <a href="#how-it-works" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50">How It Works</a>
+      <a href="#reviews" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50">Reviews</a>
+      <a href="#pricing" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50">Pricing</a>
+      <a href="#faq" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50">FAQ</a>
+      <div class="pt-3 border-t border-slate-100 flex flex-col gap-2">
+        <button onclick="openSignupModal('login')" class="w-full py-3 rounded-xl text-center font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
+          Log in
+        </button>
+        <button onclick="openSignupModal()" class="w-full py-3.5 rounded-xl text-center font-bold text-white bg-brand-600 hover:bg-brand-700 shadow-lg shadow-brand-600/25 transition">
+          Create Your Free Page &rarr;
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION (Optimized for Facebook & Instagram Mobile Traffic) -->
+    <section class="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28">
+      <!-- Background Decorative Gradients -->
+      <div class="pointer-events-none absolute -top-32 -left-32 w-96 h-96 bg-indigo-200/50 rounded-full blur-3xl"></div>
+      <div class="pointer-events-none absolute top-20 -right-32 w-96 h-96 bg-fuchsia-200/40 rounded-full blur-3xl"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          <!-- Left Copy Column -->
+          <div class="lg:col-span-6 text-center lg:text-left">
+            <!-- Social Proof Pill -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm mb-6">
+              <div class="flex -space-x-2">
+                <img src="https://placehold.co/32x32/4f46e5/ffffff?text=A" alt="Creator" class="w-6 h-6 rounded-full border-2 border-white" />
+                <img src="https://placehold.co/32x32/ec4899/ffffff?text=M" alt="Seller" class="w-6 h-6 rounded-full border-2 border-white" />
+                <img src="https://placehold.co/32x32/10b981/ffffff?text=J" alt="Brand" class="w-6 h-6 rounded-full border-2 border-white" />
+              </div>
+              <span class="text-xs sm:text-sm font-semibold text-slate-700">
+                <span class="text-amber-500">★★★★★</span> Loved by creators &amp; sellers
+              </span>
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 leading-[1.08]">
+              One link for your <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-fuchsia-600">bio &amp; product showcase.</span>
+            </h1>
+
+            <p class="mt-5 text-lg sm:text-xl text-slate-600 leading-relaxed max-w-xl mx-auto lg:mx-0">
+              Stop sending Instagram and TikTok visitors to boring link lists. Show your identity, display up to <strong>5 products in a swipeable gallery</strong>, and let buyers message you directly on WhatsApp or DM—without building a separate store.
+            </p>
+
+            <!-- Primary CTA Cluster -->
+            <div class="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+              <button onclick="openSignupModal()" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-base sm:text-lg shadow-xl shadow-brand-600/30 hover:shadow-brand-600/40 transition active:scale-95">
+                Create Your Free Page &rarr;
+              </button>
+              <a href="#features" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-bold text-base transition text-center shadow-sm">
+                Explore Features
+              </a>
+            </div>
+
+            <!-- Friction-Reducing Checklist -->
+            <div class="mt-7 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2.5 text-sm font-medium text-slate-600">
+              <span class="inline-flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-emerald-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                Model &amp; Products Links
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-emerald-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                Swipeable 5-item showcase
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-emerald-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                Built-in analytics dashboard
+              </span>
+            </div>
+          </div>
+
+          <!-- Right Interactive Phone Preview Column -->
+          <div class="lg:col-span-6 flex flex-col items-center">
+            <!-- Toggle between Model Link and Products Link -->
+            <div class="inline-flex p-1.5 bg-white border border-slate-200 rounded-2xl shadow-sm mb-5">
+              <button id="tab-products" onclick="switchPreview('products')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-brand-600 text-white shadow transition">
+                ▣ Products Link
+              </button>
+              <button id="tab-model" onclick="switchPreview('model')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition">
+                ↗ Model Link
+              </button>
+            </div>
+
+            <!-- Phone Frame -->
+            <div class="relative w-full max-w-[340px] rounded-[2.75rem] bg-slate-900 p-3 shadow-2xl shadow-slate-900/25 border-4 border-slate-800 animate-float">
+              <!-- Speaker Notch -->
+              <div class="w-24 h-5 bg-slate-900 rounded-b-2xl mx-auto absolute top-3 left-1/2 -translate-x-1/2 z-20"></div>
+
+              <!-- Screen Content -->
+              <div class="bg-white rounded-[2.1rem] overflow-hidden min-h-[540px] flex flex-col">
+                <!-- Cover Photo -->
+                <div class="h-28 bg-gradient-to-r from-indigo-600 via-purple-600 to-fuchsia-500 relative">
+                  <span class="absolute top-3 right-3 bg-black/30 backdrop-blur text-white text-[10px] font-semibold px-2.5 py-1 rounded-full">
+                    maya.linknino.com
+                  </span>
+                </div>
+
+                <!-- Profile Info -->
+                <div class="px-5 -mt-10 text-center flex-1 flex flex-col">
+                  <img
+                    src="https://placehold.co/96x96/1e1b4b/ffffff?text=MS"
+                    alt="Maya Studio Profile"
+                    class="w-20 h-20 rounded-2xl object-cover border-4 border-white shadow-md mx-auto bg-indigo-900"
+                  />
+                  <h3 class="mt-2.5 text-lg font-extrabold text-slate-900">Maya Studio</h3>
+                  <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">
+                    Handmade candles &amp; home fragrances. Tap any item to browse &amp; message us directly on WhatsApp!
+                  </p>
+
+                  <!-- Action Buttons (Up to 3) -->
+                  <div class="mt-4 space-y-2">
+                    <a href="javascript:void(0)" onclick="openSignupModal()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-sm transition">
+                      <span>Chat on WhatsApp</span>
+                      <span>↗</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="openSignupModal()" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-sm transition">
+                      <span>Visit My Website</span>
+                      <span>↗</span>
+                    </a>
+                    <a id="third-btn" href="javascript:void(0)" onclick="openSignupModal()" class="w-full py-2.5 px-4 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-brand-700 text-xs font-bold flex items-center justify-center gap-2 transition hidden">
+                      <span>Follow on Instagram</span>
+                      <span>↗</span>
+                    </a>
+                  </div>
+
+                  <!-- Products Showcase Carousel (Visible in Products Link mode) -->
+                  <div id="preview-gallery" class="mt-5 text-left pb-4">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Featured Products (3/5)</span>
+                      <span class="text-[11px] font-semibold text-brand-600">Swipe &rarr;</span>
+                    </div>
+                    <div class="flex gap-2.5 overflow-x-auto no-scrollbar pb-1 snap-x snap-mandatory">
+                      <!-- Product Card 1 -->
+                      <div class="min-w-[145px] snap-start bg-slate-50 border border-slate-200 rounded-2xl p-2">
+                        <img src="https://placehold.co/160x120/fde68a/78350f?text=Amber+Candle" alt="Amber Candle" class="w-full h-24 object-cover rounded-xl" />
+                        <p class="mt-2 text-xs font-bold text-slate-800 truncate">Amber Glow Candle</p>
+                        <p class="text-[10px] text-slate-500 line-clamp-1">Soy wax · 40hr burn</p>
+                      </div>
+                      <!-- Product Card 2 -->
+                      <div class="min-w-[145px] snap-start bg-slate-50 border border-slate-200 rounded-2xl p-2">
+                        <img src="https://placehold.co/160x120/e9d5ff/581c87?text=Lavender+Mist" alt="Lavender Mist" class="w-full h-24 object-cover rounded-xl" />
+                        <p class="mt-2 text-xs font-bold text-slate-800 truncate">Lavender Room Mist</p>
+                        <p class="text-[10px] text-slate-500 line-clamp-1">Organic essential oils</p>
+                      </div>
+                      <!-- Product Card 3 -->
+                      <div class="min-w-[145px] snap-start bg-slate-50 border border-slate-200 rounded-2xl p-2">
+                        <img src="https://placehold.co/160x120/fecdd3/881337?text=Gift+Box" alt="Gift Box" class="w-full h-24 object-cover rounded-xl" />
+                        <p class="mt-2 text-xs font-bold text-slate-800 truncate">Mini Trio Gift Set</p>
+                        <p class="text-[10px] text-slate-500 line-clamp-1">Ready for gifting</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Model Link Info Card (Visible in Model Link mode) -->
+                  <div id="preview-model-note" class="hidden mt-5 bg-slate-50 border border-slate-200 rounded-2xl p-4 text-left">
+                    <p class="text-xs font-bold text-slate-900">Clean Bio Experience</p>
+                    <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">
+                      Model Links focus purely on your profile, cover photo, bio description, and up to 3 high-converting action buttons.
+                    </p>
+                  </div>
+
+                  <!-- Powered by Footer inside mock phone -->
+                  <div class="mt-auto py-3 text-center">
+                    <span class="text-[10px] font-semibold text-slate-400">Made with <strong class="text-brand-600">LinkNino</strong></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Share anywhere strip -->
+            <p class="mt-5 text-xs font-semibold text-slate-500 text-center">
+              Share your single link on:
+              <span class="text-slate-800">Instagram · TikTok · X · Reddit · WhatsApp</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Metrics Strip -->
+    <section class="border-y border-slate-200 bg-white py-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+          <div>
+            <p class="text-3xl font-black text-slate-900">60 sec</p>
+            <p class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Average setup time</p>
+          </div>
+          <div>
+            <p class="text-3xl font-black text-brand-600">Up to 5</p>
+            <p class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Showcase products per link</p>
+          </div>
+          <div>
+            <p class="text-3xl font-black text-slate-900">0%</p>
+            <p class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Checkout fees taken</p>
+          </div>
+          <div>
+            <p class="text-3xl font-black text-slate-900">1 Link</p>
+            <p class="text-xs sm:text-sm font-medium text-slate-500 mt-1">For every social bio</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AD CREATIVE & DEMO STUDIO (Product Mockup Graphic + Swipeable Carousel + Demo Reel) -->
+    <section id="ad-preview" class="py-16 sm:py-24 bg-slate-900 text-white overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div class="max-w-2xl">
+            <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-emerald-400">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              Built for Facebook &amp; Instagram Ads
+            </span>
+            <h2 class="mt-2 text-3xl sm:text-4xl font-black tracking-tight">
+              Turn scrollers into WhatsApp enquiries in one tap.
+            </h2>
+            <p class="mt-3 text-slate-400 text-base sm:text-lg">
+              Swipe through how a live LinkNino page looks in action, or play the quick demo walkthrough.
+            </p>
+          </div>
+
+          <!-- Ad Carousel / Demo Switcher -->
+          <div class="inline-flex p-1.5 bg-slate-800 border border-slate-700 rounded-2xl self-start lg:self-auto">
+            <button id="ad-mode-carousel" onclick="switchAdMode('carousel')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-brand-600 text-white shadow transition">
+              Swipeable Carousel
+            </button>
+            <button id="ad-mode-demo" onclick="switchAdMode('demo')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition">
+              ▶ Short Demo Video
+            </button>
+          </div>
+        </div>
+
+        <!-- VIEW 1: Product Mockup Graphic + Swipeable Carousel -->
+        <div id="ad-carousel-view" class="relative">
+          <div id="ad-carousel-track" class="flex gap-6 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-4 scroll-smooth">
+            <!-- Slide 1: Hero Product Mockup Graphic -->
+            <div class="min-w-[92%] sm:min-w-[460px] lg:min-w-[520px] snap-start rounded-[2rem] bg-gradient-to-br from-brand-600 via-indigo-700 to-fuchsia-600 p-6 sm:p-8 flex flex-col justify-between shadow-2xl border border-white/10">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-[11px] font-bold uppercase tracking-wider mb-3">
+                    Live Bio Mockup
+                  </span>
+                  <h3 class="text-2xl sm:text-3xl font-black leading-tight">
+                    1 Link.<br />5 Products.<br /><span class="text-emerald-300">Zero Store Setup.</span>
+                  </h3>
+                </div>
+                <span class="shrink-0 bg-slate-950/30 backdrop-blur px-3 py-1.5 rounded-xl text-xs font-bold">
+                  01 / 03
+                </span>
+              </div>
+
+              <!-- Mini Phone Screen Inside Graphic -->
+              <div class="mt-6 bg-slate-950 rounded-3xl p-2.5 shadow-2xl border border-white/15 max-w-[260px] mx-auto w-full">
+                <div class="bg-white rounded-2xl p-3 text-slate-900">
+                  <div class="flex items-center gap-2.5">
+                    <img src="https://placehold.co/48x48/4f46e5/ffffff?text=MS" alt="Maya Studio" class="w-10 h-10 rounded-xl object-cover" />
+                    <div class="min-w-0">
+                      <p class="text-xs font-extrabold truncate">Maya Studio</p>
+                      <p class="text-[10px] text-brand-600 font-semibold truncate">maya.linknino.com</p>
+                    </div>
+                  </div>
+                  <div class="mt-2.5 grid grid-cols-3 gap-1.5">
+                    <img src="https://placehold.co/80x80/fde68a/78350f?text=1" alt="Item 1" class="w-full h-14 object-cover rounded-lg" />
+                    <img src="https://placehold.co/80x80/e9d5ff/581c87?text=2" alt="Item 2" class="w-full h-14 object-cover rounded-lg" />
+                    <img src="https://placehold.co/80x80/fecdd3/881337?text=3" alt="Item 3" class="w-full h-14 object-cover rounded-lg" />
+                  </div>
+                  <div class="mt-2.5 py-2 rounded-xl bg-emerald-500 text-white text-[11px] font-bold text-center">
+                    Chat on WhatsApp ↗
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 2: Direct WhatsApp & DM Conversions -->
+            <div class="min-w-[92%] sm:min-w-[460px] lg:min-w-[520px] snap-start rounded-[2rem] bg-slate-800 p-6 sm:p-8 flex flex-col justify-between shadow-2xl border border-slate-700">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-[11px] font-bold uppercase tracking-wider mb-3">
+                    Higher Conversions
+                  </span>
+                  <h3 class="text-2xl sm:text-3xl font-black leading-tight">
+                    Buyers Swipe.<br />Buyers See.<br /><span class="text-indigo-400">Buyers Message You.</span>
+                  </h3>
+                </div>
+                <span class="shrink-0 bg-slate-900 px-3 py-1.5 rounded-xl text-xs font-bold text-slate-300">
+                  02 / 03
+                </span>
+              </div>
+
+              <div class="mt-6 space-y-3 bg-slate-900/90 rounded-2xl p-4 border border-slate-700">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-bold text-slate-200">✓ Swipeable 5-Item Gallery</span>
+                  <span class="text-emerald-400 font-bold">Mobile-first</span>
+                </div>
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-bold text-slate-200">✓ Up to 3 Prominent Buttons</span>
+                  <span class="text-indigo-400 font-bold">WhatsApp · IG · Web</span>
+                </div>
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-bold text-slate-200">✓ 0% Checkout Fees</span>
+                  <span class="text-fuchsia-400 font-bold">Keep 100%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 3: Free Tier Launch Hook -->
+            <div class="min-w-[92%] sm:min-w-[460px] lg:min-w-[520px] snap-start rounded-[2rem] bg-gradient-to-br from-slate-800 to-slate-900 p-6 sm:p-8 flex flex-col justify-between shadow-2xl border border-brand-500/40">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <span class="inline-block px-3 py-1 rounded-full bg-brand-500/20 text-indigo-300 text-[11px] font-bold uppercase tracking-wider mb-3">
+                    Launch Today
+                  </span>
+                  <h3 class="text-2xl sm:text-3xl font-black leading-tight">
+                    Ready in <span class="text-amber-400">60 Seconds</span>.<br />Free Forever Plan.
+                  </h3>
+                </div>
+                <span class="shrink-0 bg-slate-950 px-3 py-1.5 rounded-xl text-xs font-bold text-slate-300">
+                  03 / 04
+                </span>
+              </div>
+
+              <div class="mt-6">
+                <p class="text-sm text-slate-300 leading-relaxed mb-5">
+                  Claim your memorable <strong class="text-white">yourname.linknino.com</strong> link and paste it straight into your Instagram, TikTok, and WhatsApp bio.
+                </p>
+                <button onclick="openSignupModal()" class="w-full py-3.5 rounded-2xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-sm shadow-lg transition">
+                  Claim Your Free Link &rarr;
+                </button>
+              </div>
+            </div>
+
+            <!-- Slide 4: Closing CTA & Thank You -->
+            <div class="min-w-[92%] sm:min-w-[460px] lg:min-w-[520px] snap-start rounded-[2rem] bg-gradient-to-br from-emerald-600 via-teal-600 to-brand-700 p-6 sm:p-8 flex flex-col justify-between shadow-2xl border border-white/15">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-white text-[11px] font-bold uppercase tracking-wider mb-3">
+                    Thank You
+                  </span>
+                  <h3 class="text-2xl sm:text-3xl font-black leading-tight">
+                    Thanks for checking out LinkNino!
+                  </h3>
+                </div>
+                <span class="shrink-0 bg-slate-950/30 backdrop-blur px-3 py-1.5 rounded-xl text-xs font-bold">
+                  04 / 04
+                </span>
+              </div>
+
+              <div class="mt-6">
+                <p class="text-sm text-emerald-50 leading-relaxed mb-5">
+                  We can't wait to see what you build. Create your free bio &amp; product showcase link today and start converting social visitors in one tap.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-3">
+                  <button onclick="openSignupModal()" class="flex-1 py-3.5 rounded-2xl bg-white text-slate-900 hover:bg-emerald-50 font-extrabold text-sm shadow-lg transition">
+                    Create Free Page &rarr;
+                  </button>
+                  <a href="#reviews" class="py-3.5 px-5 rounded-2xl bg-black/25 hover:bg-black/35 text-white font-bold text-sm text-center transition">
+                    Read Reviews
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Desktop Carousel Arrow Controls -->
+          <div class="hidden sm:flex items-center justify-end gap-2 mt-4">
+            <button onclick="scrollAdCarousel(-1)" aria-label="Previous slide" class="p-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white transition">
+              &larr;
+            </button>
+            <button onclick="scrollAdCarousel(1)" aria-label="Next slide" class="p-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white transition">
+              &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- VIEW 2: Interactive Short Demo Video Walkthrough -->
+        <div id="ad-demo-view" class="hidden max-w-4xl mx-auto">
+          <div class="relative rounded-[2rem] overflow-hidden bg-slate-950 border border-slate-700 shadow-2xl aspect-video flex flex-col items-center justify-center p-6 text-center">
+            <div class="absolute inset-0 bg-gradient-to-tr from-brand-900/60 via-slate-950 to-fuchsia-900/40"></div>
+            <div class="relative z-10 max-w-lg">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-xs font-bold text-emerald-300 mb-4">
+                15-Second Product Demo
+              </span>
+              <h3 id="demo-step-title" class="text-2xl sm:text-3xl font-black text-white">
+                Step 1: Claim your custom LinkNino bio link
+              </h3>
+              <p id="demo-step-desc" class="mt-2 text-sm text-slate-300">
+                Sign up in seconds and get your personalized link ready for Instagram, TikTok, and WhatsApp.
+              </p>
+
+              <!-- Demo Progress Bar -->
+              <div class="mt-6 w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                <div id="demo-progress-bar" class="h-full bg-gradient-to-r from-brand-500 to-emerald-400 w-1/3 transition-all duration-500"></div>
+              </div>
+
+              <div class="mt-6 flex items-center justify-center gap-3">
+                <button id="demo-play-btn" onclick="toggleDemoPlayback()" class="px-6 py-3 rounded-2xl bg-white text-slate-900 hover:bg-indigo-50 font-extrabold text-sm shadow-lg transition">
+                  ▶ Play Walkthrough
+                </button>
+                <button onclick="openSignupModal()" class="px-6 py-3 rounded-2xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-sm transition">
+                  Try It Free &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section id="features" class="py-16 sm:py-24 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-brand-600">Everything You Need</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
+            One page for your identity, links, and product showcase.
+          </h2>
+          <p class="mt-4 text-base sm:text-lg text-slate-600">
+            Skip the expensive e-commerce builders and cluttered link trees. LinkNino gives you exactly what converts social followers into real enquiries.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Feature 1 -->
+          <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-sm hover:shadow-md transition">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-brand-600 flex items-center justify-center text-xl font-bold mb-5">↗</div>
+            <h3 class="text-xl font-bold text-slate-900">Model Links</h3>
+            <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+              Create a distinctive bio page with your own profile photo, cover photo, bio description, and up to three prominent action buttons.
+            </p>
+          </div>
+
+          <!-- Feature 2 -->
+          <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-sm hover:shadow-md transition">
+            <div class="w-12 h-12 rounded-2xl bg-fuchsia-50 text-fuchsia-600 flex items-center justify-center text-xl font-bold mb-5">▣</div>
+            <h3 class="text-xl font-bold text-slate-900">Products Links</h3>
+            <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+              Display up to five products in a smooth, swipeable gallery with photos, names, and descriptions right below your action buttons.
+            </p>
+          </div>
+
+          <!-- Feature 3 -->
+          <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-sm hover:shadow-md transition">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl font-bold mb-5">◈</div>
+            <h3 class="text-xl font-bold text-slate-900">Showcase Without a Store</h3>
+            <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+              No complicated checkout or payment setup. Visitors browse your items and contact you directly via your WhatsApp or social buttons.
+            </p>
+          </div>
+
+          <!-- Feature 4 -->
+          <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-sm hover:shadow-md transition">
+            <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl font-bold mb-5">✦</div>
+            <h3 class="text-xl font-bold text-slate-900">Your Page, Your Identity</h3>
+            <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+              Stand out with custom profile and cover visuals plus a memorable public LinkNino address or custom subdomain.
+            </p>
+          </div>
+
+          <!-- Feature 5 -->
+          <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-sm hover:shadow-md transition">
+            <div class="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center text-xl font-bold mb-5">▥</div>
+            <h3 class="text-xl font-bold text-slate-900">One Simple Workspace</h3>
+            <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+              Manage your bio page, product showcase, subscription history, and links from one clean, distraction-free dashboard.
+            </p>
+          </div>
+
+          <!-- Feature 6 -->
+          <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-sm hover:shadow-md transition">
+            <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-xl font-bold mb-5">◎</div>
+            <h3 class="text-xl font-bold text-slate-900">Performance Insights</h3>
+            <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+              Review link activity and eligible analytics so you know which buttons and products get the most attention from your audience.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS (3 Steps) -->
+    <section id="how-it-works" class="py-16 sm:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-brand-600">Simple Setup</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
+            From signup to sharing in 3 quick steps.
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="relative p-7 rounded-3xl bg-slate-50 border border-slate-200">
+            <span class="text-5xl font-black text-brand-100 absolute top-5 right-6 select-none">01</span>
+            <h3 class="text-xl font-bold text-slate-900 relative z-10">Create an account</h3>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed relative z-10">
+              Sign up free and access your personal LinkNino workspace in seconds. No tech skills required.
+            </p>
+          </div>
+          <div class="relative p-7 rounded-3xl bg-slate-50 border border-slate-200">
+            <span class="text-5xl font-black text-brand-100 absolute top-5 right-6 select-none">02</span>
+            <h3 class="text-xl font-bold text-slate-900 relative z-10">Choose your link type</h3>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed relative z-10">
+              Create a Model Link for your bio or a Products Link to showcase up to 5 photos with descriptions.
+            </p>
+          </div>
+          <div class="relative p-7 rounded-3xl bg-slate-50 border border-slate-200">
+            <span class="text-5xl font-black text-brand-100 absolute top-5 right-6 select-none">03</span>
+            <h3 class="text-xl font-bold text-slate-900 relative z-10">Share &amp; connect</h3>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed relative z-10">
+              Paste your public LinkNino link in your Instagram, TikTok, X, or WhatsApp bio and start getting enquiries.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONVERSING CUSTOMER REVIEWS (Social Proof Built for FB/IG Ad Trust) -->
+    <section id="reviews" class="py-16 sm:py-24 bg-slate-900 text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-indigo-400">Real Conversations</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-black tracking-tight">
+            Hear how creators &amp; sellers use LinkNino every day.
+          </h2>
+          <p class="mt-4 text-slate-400 text-base sm:text-lg">
+            Unfiltered feedback from business owners who switched from cluttered bio pages to one clean showcase link.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <!-- Review Thread 1 -->
+          <div class="bg-slate-800/80 border border-slate-700 rounded-3xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-3">
+                  <img src="https://placehold.co/48x48/4f46e5/ffffff?text=TR" alt="Tanya R." class="w-11 h-11 rounded-full" />
+                  <div>
+                    <p class="font-bold text-sm text-white">Tanya Roberts</p>
+                    <p class="text-xs text-slate-400">IG Boutique Owner · Verified</p>
+                  </div>
+                </div>
+                <span class="text-amber-400 text-xs">★★★★★</span>
+              </div>
+              <p class="text-sm text-slate-200 leading-relaxed">
+                "Wait—I genuinely didn't realize how many sales I was losing because people had to DM me just to see what's in stock. Putting my top 5 pieces in the swipeable gallery doubled my WhatsApp enquiries in the first week!"
+              </p>
+            </div>
+            <!-- Conversing Reply Bubble -->
+            <div class="mt-5 pt-4 border-t border-slate-700/80 flex items-start gap-2.5">
+              <img src="https://placehold.co/32x32/10b981/ffffff?text=LN" alt="LinkNino" class="w-6 h-6 rounded-full shrink-0 mt-0.5" />
+              <p class="text-xs text-slate-400">
+                <strong class="text-emerald-400">LinkNino Team:</strong> Love to hear that, Tanya! Swiping right into WhatsApp makes buying feel effortless. 🙌
+              </p>
+            </div>
+          </div>
+
+          <!-- Review Thread 2 -->
+          <div class="bg-slate-800/80 border border-slate-700 rounded-3xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-3">
+                  <img src="https://placehold.co/48x48/ec4899/ffffff?text=DM" alt="Devon M." class="w-11 h-11 rounded-full" />
+                  <div>
+                    <p class="font-bold text-sm text-white">Devon Morales</p>
+                    <p class="text-xs text-slate-400">Content Creator · Verified</p>
+                  </div>
+                </div>
+                <span class="text-amber-400 text-xs">★★★★★</span>
+              </div>
+              <p class="text-sm text-slate-200 leading-relaxed">
+                "I tried building a full Shopify store just to show 4 custom services, and it was overkill. Switched to a LinkNino Model Link + Products Link combo and literally finished it on my phone in 5 minutes."
+              </p>
+            </div>
+            <!-- Conversing Reply Bubble -->
+            <div class="mt-5 pt-4 border-t border-slate-700/80 flex items-start gap-2.5">
+              <img src="https://placehold.co/32x32/6366f1/ffffff?text=K" alt="Kira" class="w-6 h-6 rounded-full shrink-0 mt-0.5" />
+              <p class="text-xs text-slate-400">
+                <strong class="text-indigo-300">Kira (Comment):</strong> Same! Having a clean custom subdomain makes my bio look way more legit.
+              </p>
+            </div>
+          </div>
+
+          <!-- Review Thread 3 -->
+          <div class="bg-slate-800/80 border border-slate-700 rounded-3xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-3">
+                  <img src="https://placehold.co/48x48/0ea5e9/ffffff?text=SK" alt="Sonia K." class="w-11 h-11 rounded-full" />
+                  <div>
+                    <p class="font-bold text-sm text-white">Sonia Kapoor</p>
+                    <p class="text-xs text-slate-400">Home Baker · Verified</p>
+                  </div>
+                </div>
+                <span class="text-amber-400 text-xs">★★★★★</span>
+              </div>
+              <p class="text-sm text-slate-200 leading-relaxed">
+                "My customers aren't into complicated online checkouts—they just want to see photos of this week's cake boxes and text me to reserve. LinkNino fits how small businesses actually sell on Instagram."
+              </p>
+            </div>
+            <!-- Conversing Reply Bubble -->
+            <div class="mt-5 pt-4 border-t border-slate-700/80 flex items-start gap-2.5">
+              <img src="https://placehold.co/32x32/10b981/ffffff?text=LN" alt="LinkNino" class="w-6 h-6 rounded-full shrink-0 mt-0.5" />
+              <p class="text-xs text-slate-400">
+                <strong class="text-emerald-400">LinkNino Team:</strong> Exactly why we built it as a showcase + contact point first! Enjoy the weekend orders 🎂
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING SECTION (Interactive Monthly / Yearly Toggle) -->
+    <section id="pricing" class="py-16 sm:py-24 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-10">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-brand-600">Room to Grow</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
+            Start free. Upgrade when your links grow.
+          </h2>
+          <p class="mt-4 text-slate-600">
+            Begin with our Free Starter plan forever, or choose a monthly or yearly Premium subscription based on the number of links you need. Each subscription applies to one account.
+          </p>
+
+          <!-- Billing Toggle -->
+          <div class="mt-7 inline-flex items-center gap-3 bg-white border border-slate-200 p-1.5 rounded-2xl shadow-sm">
+            <button id="bill-monthly" onclick="setBilling('monthly')" class="px-5 py-2 rounded-xl text-sm font-bold text-slate-600 transition">
+              Monthly
+            </button>
+            <button id="bill-yearly" onclick="setBilling('yearly')" class="px-5 py-2 rounded-xl text-sm font-bold bg-brand-600 text-white shadow transition">
+              Yearly <span class="ml-1 text-[11px] bg-emerald-400 text-slate-950 px-1.5 py-0.5 rounded-md font-extrabold">Best Value</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 max-w-6xl mx-auto items-stretch">
+          <!-- Free Starter Plan -->
+          <div class="bg-white rounded-3xl p-7 lg:p-8 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col">
+            <h3 class="text-lg font-bold text-slate-900">Free Starter</h3>
+            <p class="text-sm text-slate-500 mt-1">Perfect for launching your first bio link.</p>
+            <div class="mt-6">
+              <span class="text-4xl font-black text-slate-900">$0</span>
+              <span class="text-sm text-slate-500 font-medium"> / free forever</span>
+            </div>
+            <ul class="mt-6 space-y-3 text-sm text-slate-600 flex-1">
+              <li class="flex items-center gap-2"><span class="text-emerald-500 font-bold">✓</span> 1 LinkNino bio page</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-500 font-bold">✓</span> Profile, cover &amp; bio description</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-500 font-bold">✓</span> Up to 3 prominent action buttons</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-500 font-bold">✓</span> Public link ready to share anywhere</li>
+            </ul>
+            <button onclick="openSignupModal()" class="mt-8 w-full py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold text-sm transition">
+              Start Free &rarr;
+            </button>
+          </div>
+
+          <!-- Creator Pro (Highlighted) -->
+          <div class="bg-slate-900 text-white rounded-3xl p-7 lg:p-8 border-2 border-brand-500 shadow-2xl shadow-brand-600/20 flex flex-col relative lg:-translate-y-2">
+            <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-brand-500 to-fuchsia-500 text-white text-xs font-extrabold px-3.5 py-1 rounded-full uppercase tracking-wider">
+              Most Popular
+            </span>
+            <h3 class="text-lg font-bold">Premium Creator</h3>
+            <p class="text-sm text-slate-400 mt-1">For sellers showcasing products &amp; links.</p>
+            <div class="mt-6">
+              <span id="price-creator" class="text-4xl font-black text-white">Flexible</span>
+              <span id="cycle-creator" class="text-sm text-slate-400 font-medium"> · billed yearly</span>
+            </div>
+            <ul class="mt-6 space-y-3 text-sm text-slate-200 flex-1">
+              <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Multiple Model &amp; Products Links</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Swipeable 5-product showcase</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Performance insights &amp; analytics</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Subscription history dashboard</li>
+            </ul>
+            <button onclick="openSignupModal()" class="mt-8 w-full py-3.5 rounded-2xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-sm shadow-lg transition">
+              Get Started &rarr;
+            </button>
+          </div>
+
+          <!-- Business 50 Links -->
+          <div class="bg-white rounded-3xl p-7 lg:p-8 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col md:col-span-2 lg:col-span-1">
+            <h3 class="text-lg font-bold text-slate-900">Business Annual</h3>
+            <p class="text-sm text-slate-500 mt-1">Built for brands managing multiple pages.</p>
+            <div class="mt-6">
+              <span class="text-4xl font-black text-slate-900">50 Links</span>
+              <span id="cycle-business" class="text-sm text-slate-500 font-medium"> / yearly plan</span>
+            </div>
+            <ul class="mt-6 space-y-3 text-sm text-slate-600 flex-1">
+              <li class="flex items-center gap-2"><span class="text-emerald-500 font-bold">✓</span> Up to 50 active LinkNino links</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-500 font-bold">✓</span> Full Products Links gallery access</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-500 font-bold">✓</span> Memorable public link / subdomain</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-500 font-bold">✓</span> Centralized account analytics</li>
+            </ul>
+            <button onclick="openSignupModal()" class="mt-8 w-full py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition">
+              View Packages &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ ACCORDION -->
+    <section id="faq" class="py-16 sm:py-24 bg-white">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-brand-600">Quick Answers</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
+            Frequently asked questions
+          </h2>
+        </div>
+
+        <div class="space-y-4">
+          <!-- FAQ 1 -->
+          <div class="border border-slate-200 rounded-2xl overflow-hidden">
+            <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left font-bold text-slate-900 hover:bg-slate-50 transition">
+              <span>What is the difference between Model Links and Products Links?</span>
+              <span class="faq-icon text-xl text-brand-600 transition-transform">+</span>
+            </button>
+            <div class="faq-content hidden px-5 pb-5 text-sm text-slate-600 leading-relaxed">
+              Model Links are your standard distinctive bio pages with your profile, cover photo, description, and up to three action buttons. Products Links include all those same bio-page features plus a swipeable product gallery with up to five photos, names, and descriptions.
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="border border-slate-200 rounded-2xl overflow-hidden">
+            <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left font-bold text-slate-900 hover:bg-slate-50 transition">
+              <span>Can visitors buy products directly on LinkNino?</span>
+              <span class="faq-icon text-xl text-brand-600 transition-transform">+</span>
+            </button>
+            <div class="faq-content hidden px-5 pb-5 text-sm text-slate-600 leading-relaxed">
+              Products Links are designed to showcase products, not process customer checkout or payments. Visitors can browse up to five products and contact you directly through your page buttons (like WhatsApp or Instagram DM) to ask questions or arrange a purchase.
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="border border-slate-200 rounded-2xl overflow-hidden">
+            <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left font-bold text-slate-900 hover:bg-slate-50 transition">
+              <span>Where can I share my LinkNino page?</span>
+              <span class="faq-icon text-xl text-brand-600 transition-transform">+</span>
+            </button>
+            <div class="faq-content hidden px-5 pb-5 text-sm text-slate-600 leading-relaxed">
+              Anywhere you have an audience! Share your single public LinkNino link on Instagram, TikTok, Facebook, X, Reddit, WhatsApp, and your email signature.
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="border border-slate-200 rounded-2xl overflow-hidden">
+            <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left font-bold text-slate-900 hover:bg-slate-50 transition">
+              <span>How do subscriptions work?</span>
+              <span class="faq-icon text-xl text-brand-600 transition-transform">+</span>
+            </button>
+            <div class="faq-content hidden px-5 pb-5 text-sm text-slate-600 leading-relaxed">
+              Subscriptions are assigned per account. Monthly plans must be renewed every month, and yearly plans must be renewed every year to keep Premium access and your selected link allowance.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL HIGH-CONVERTING CTA BANNER -->
+    <section class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-5xl mx-auto rounded-[2.5rem] bg-gradient-to-br from-brand-600 via-indigo-700 to-fuchsia-600 p-8 sm:p-14 text-center text-white shadow-2xl shadow-indigo-500/30">
+        <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-bold uppercase tracking-wider mb-4">
+          Your Online Home Starts Here
+        </span>
+        <h2 class="text-3xl sm:text-5xl font-black tracking-tight max-w-2xl mx-auto leading-tight">
+          Build your page. Share your links. Let people discover what you offer.
+        </h2>
+        <p class="mt-4 text-indigo-100 text-base sm:text-lg max-w-xl mx-auto">
+          Give your Facebook, Instagram, and TikTok audience one memorable link to explore your products and message you directly.
+        </p>
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <button onclick="openSignupModal()" class="w-full sm:w-auto px-9 py-4 rounded-2xl bg-white text-brand-700 hover:bg-indigo-50 font-extrabold text-base sm:text-lg shadow-xl transition active:scale-95">
+            Create Your Free Page &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-brand-600 to-fuchsia-600 flex items-center justify-center">
+          <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+          </svg>
+        </div>
+        <span class="font-extrabold text-slate-900">Link<span class="text-brand-600">Nino</span></span>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-500 text-center">
+        &copy; 2026 LinkNino
+      </p>
+      <a href="https://www.linknino.com/" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm font-semibold text-brand-600 hover:underline">
+        Visit linknino.com ↗
+      </a>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE SIGNUP / CLAIM LINK MODAL (Replaces alert()) -->
+  <div id="signup-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative animate-fade-in">
+      <button onclick="closeSignupModal()" aria-label="Close modal" class="absolute top-5 right-5 p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <h3 id="modal-title" class="text-2xl font-black text-slate-900">Claim your free LinkNino page</h3>
+      <p id="modal-subtitle" class="text-sm text-slate-500 mt-1">Start free forever. Upgrade only when you need more links.</p>
+
+      <form onsubmit="handleSignupSubmit(event)" class="mt-6 space-y-4">
+        <div id="handle-group">
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Your Custom Handle</label>
+          <div class="flex items-center rounded-xl border border-slate-300 bg-slate-50 overflow-hidden focus-within:ring-2 focus-within:ring-brand-500 focus-within:border-brand-500">
+            <input id="handle-input" type="text" placeholder="yourname" required class="w-full px-3.5 py-3 bg-transparent text-sm font-semibold text-slate-900 focus:outline-none" />
+            <span class="px-3 text-xs font-bold text-slate-500 border-l border-slate-200 bg-slate-100 py-3">.linknino.com</span>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Email Address</label>
+          <input type="email" placeholder="you@example.com" required class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500" />
+      <!-- Inline Confirmation / Thank You Message -->
+      <div id="signup-success" class="hidden mt-4 p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-center space-y-2">
+        <div class="w-10 h-10 rounded-full bg-emerald-500 text-white flex items-center justify-center mx-auto font-black text-lg">
+          ✓
+        </div>
+        <h4 class="text-base font-extrabold">Thank you for joining LinkNino!</h4>
+        <p class="text-xs text-emerald-800 leading-relaxed">
+          Your link reservation is ready. Redirecting you to <strong>linknino.com</strong> so you can launch your page in seconds.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript for Interactive Elements -->
+  <script>
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden', isHidden);
+      iconClose.classList.toggle('hidden', !isHidden);
+    });
+
+    // Close mobile menu when clicking a link
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    // Interactive Phone Preview Switcher (Products Link vs Model Link)
+    function switchPreview(mode) {
+      const tabProducts = document.getElementById('tab-products');
+      const tabModel = document.getElementById('tab-model');
+      const gallery = document.getElementById('preview-gallery');
+      const modelNote = document.getElementById('preview-model-note');
+      const thirdBtn = document.getElementById('third-btn');
+
+      if (mode === 'products') {
+        tabProducts.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-brand-600 text-white shadow transition';
+        tabModel.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition';
+        gallery.classList.remove('hidden');
+        modelNote.classList.add('hidden');
+        thirdBtn.classList.add('hidden');
+      } else {
+        tabModel.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-brand-600 text-white shadow transition';
+        tabProducts.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition';
+        gallery.classList.add('hidden');
+        modelNote.classList.remove('hidden');
+        thirdBtn.classList.remove('hidden');
+      }
+    }
+
+    // Pricing Billing Toggle
+    function setBilling(period) {
+      const btnMonthly = document.getElementById('bill-monthly');
+      const btnYearly = document.getElementById('bill-yearly');
+      const cycleCreator = document.getElementById('cycle-creator');
+      const cycleBusiness = document.getElementById('cycle-business');
+
+      if (period === 'yearly') {
+        btnYearly.className = 'px-5 py-2 rounded-xl text-sm font-bold bg-brand-600 text-white shadow transition';
+        btnMonthly.className = 'px-5 py-2 rounded-xl text-sm font-bold text-slate-600 transition';
+        cycleCreator.textContent = ' · billed yearly';
+        cycleBusiness.textContent = ' / yearly plan';
+      } else {
+        btnMonthly.className = 'px-5 py-2 rounded-xl text-sm font-bold bg-brand-600 text-white shadow transition';
+        btnYearly.className = 'px-5 py-2 rounded-xl text-sm font-bold text-slate-600 transition';
+        cycleCreator.textContent = ' · billed monthly';
+        cycleBusiness.textContent = ' / monthly option';
+      }
+    }
+
+    // FAQ Accordion
+    function toggleFaq(button) {
+      const content = button.nextElementSibling;
+      const icon = button.querySelector('.faq-icon');
+      const isOpen = !content.classList.contains('hidden');
+
+      content.classList.toggle('hidden');
+      icon.textContent = isOpen ? '+' : '−';
+      icon.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(180deg)';
+    }
+
+    // Modal Controls
+    const modal = document.getElementById('signup-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalSubtitle = document.getElementById('modal-subtitle');
+    const handleGroup = document.getElementById('handle-group');
+    const handleInput = document.getElementById('handle-input');
+    const signupSuccess = document.getElementById('signup-success');
+
+    function openSignupModal(type = 'signup') {
+      signupSuccess.classList.add('hidden');
+      if (type === 'login') {
+        modalTitle.textContent = 'Welcome back';
+        modalSubtitle.textContent = 'Log in to manage your LinkNino workspace.';
+        handleGroup.classList.add('hidden');
+        handleInput.removeAttribute('required');
+      } else {
+        modalTitle.textContent = 'Claim your free LinkNino page';
+        modalSubtitle.textContent = 'Start free forever. Upgrade only when you need more links.';
+        handleGroup.classList.remove('hidden');
+        handleInput.setAttribute('required', 'true');
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSignupModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Close modal on backdrop click
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeSignupModal();
+    });
+
+    // Ad Creative & Demo Studio Controls
+    function switchAdMode(mode) {
+      const carouselBtn = document.getElementById('ad-mode-carousel');
+      const demoBtn = document.getElementById('ad-mode-demo');
+      const carouselView = document.getElementById('ad-carousel-view');
+      const demoView = document.getElementById('ad-demo-view');
+
+      if (mode === 'carousel') {
+        carouselBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-brand-600 text-white shadow transition';
+        demoBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition';
+        carouselView.classList.remove('hidden');
+        demoView.classList.add('hidden');
+        stopDemoPlayback();
+      } else {
+        demoBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-brand-600 text-white shadow transition';
+        carouselBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition';
+        demoView.classList.remove('hidden');
+        carouselView.classList.add('hidden');
+      }
+    }
+
+    function scrollAdCarousel(direction) {
+      const track = document.getElementById('ad-carousel-track');
+      track.scrollBy({ left: direction * 480, behavior: 'smooth' });
+    }
+
+    const demoSteps = [
+      {
+        title: 'Step 1: Claim your custom LinkNino bio link',
+        desc: 'Sign up in seconds and get your personalized link ready for Instagram, TikTok, and WhatsApp.',
+        progress: '33%',
+      },
+      {
+        title: 'Step 2: Add up to 5 showcase products',
+        desc: 'Upload photos, names, and short descriptions into a smooth swipeable gallery—no checkout needed.',
+        progress: '66%',
+      },
+      {
+        title: 'Step 3: Receive direct WhatsApp & DM orders',
+        desc: 'Visitors browse your offers and tap your action button to message you right away.',
+        progress: '100%',
+      },
+    ];
+    let demoStepIndex = 0;
+    let demoInterval = null;
+
+    function toggleDemoPlayback() {
+      const playBtn = document.getElementById('demo-play-btn');
+      if (demoInterval) {
+        stopDemoPlayback();
+      } else {
+        playBtn.textContent = '❚❚ Pause Demo';
+        demoInterval = setInterval(() => {
+          demoStepIndex = (demoStepIndex + 1) % demoSteps.length;
+          updateDemoUI();
+        }, 2500);
+      }
+    }
+
+    function stopDemoPlayback() {
+      if (demoInterval) {
+        clearInterval(demoInterval);
+        demoInterval = null;
+      }
+      const playBtn = document.getElementById('demo-play-btn');
+      if (playBtn) playBtn.textContent = '▶ Play Walkthrough';
+    }
+
+    function updateDemoUI() {
+      const step = demoSteps[demoStepIndex];
+      document.getElementById('demo-step-title').textContent = step.title;
+      document.getElementById('demo-step-desc').textContent = step.desc;
+      document.getElementById('demo-progress-bar').style.width = step.progress;
+    }
+
+    function handleSignupSubmit(e) {
+      e.preventDefault();
+      signupSuccess.classList.remove('hidden');
+      setTimeout(() => {
+        window.open('https://www.linknino.com/', '_blank', 'noopener,noreferrer');
+        closeSignupModal();
+      }, 1200);
+    }
+  </script>
+</body>
+</html>
